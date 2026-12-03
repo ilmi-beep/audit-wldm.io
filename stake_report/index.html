@@ -192,6 +192,13 @@ tr.hl td{background:rgba(225,255,1,.16);font-weight:500}
 .btn.primary{background:var(--ny);color:var(--ink)}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 20px #e1ff0140}
 .btn:focus-visible{outline:2px solid var(--ny);outline-offset:3px}
+.refs{list-style:none;counter-reset:ref;padding:22px 26px;border-radius:20px;max-width:none;margin:0 0 10px}
+.refs li{counter-increment:ref;position:relative;padding-left:40px;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.refs li::before{content:"[" counter(ref) "]";position:absolute;left:0;top:0;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--refdom)}
+.refs i{color:var(--ink)}
+.reflink{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ny);overflow-wrap:anywhere}
+.reflink:hover,.reflink:focus-visible{background:rgba(225,255,1,.35);outline:none}
+@media print{.refs{break-inside:avoid}.reflink{border-bottom-color:#2A2B29}}
 .tile.hlt{background:linear-gradient(135deg,rgba(42,43,41,.96),rgba(42,43,41,.88));border:none}
 .tile.hlt .tl{color:#A8A89E}.tile.hlt .tv{color:var(--ny)}.tile.hlt .td{color:#CFCABB}
 @media (max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.minis{grid-template-columns:1fr}}
@@ -271,6 +278,7 @@ tr.hl td{background:rgba(225,255,1,.16);font-weight:500}
 <section id="how">
   <div class="kicker">02 · How it works</div>
   <h2>Three data sources. One comparison.</h2>
+  <div class="body"><p>This analysis builds on Anthony Deroshan's research, which found that a brand's presence across websites in Common Crawl tracks how early ChatGPT names it in its own searches. It extends that work to real ChatGPT searches by market, outreach gaps, and the sites AI reads that public crawls cannot see.</p></div>
   <div class="grid3">
     <div class="glass src"><div class="n">01</div><h3>The public web.</h3><p>Every page of Common Crawl's October 2026 crawl: 2,115,634,420 pages. Each page was checked for gambling content and for 49 brand names. Each site is ranked by its importance on the web.</p></div>
     <div class="glass src"><div class="n">02</div><h3>ChatGPT's own searches.</h3><p>Before it answers, ChatGPT writes its own web searches. It often adds brand names to them. The user never sees these searches. Stake's tracked prompts ran with the location set to the US, Canada and India, and every search was recorded.</p></div>
@@ -367,6 +375,14 @@ tr.hl td{background:rgba(225,255,1,.16);font-weight:500}
     <li><b>Stake estimates.</b> Stake's web figures are estimates, corrected for the word "stake" used as a betting term or slot feature (about 15% of raw matches).</li>
     <li><b>Data.</b> Common Crawl October 2026 · ChatGPT searches 1 December 2026 · Profound 24 Oct to 22 Nov 2026.</li>
   </ul>
+</section>
+
+<section id="references">
+  <div class="kicker">10 · References</div>
+  <h2>References.</h2>
+  <ol class="refs glass">
+    <li>Deroshan, A. (2026). <i>Category-Conditioned Web Exposure Tracks Brand Presence in ChatGPT Fanout Queries.</i> Research Square (preprint). <a class="reflink" href="https://www.researchsquare.com/article/rs-11161488/v1">https://www.researchsquare.com/article/rs-11161488/v1</a></li>
+  </ol>
   <div class="cta">
     <h2>See the sites behind these numbers.</h2>
     <p>316 gap sites. 3,145 invisible sources. One session to walk through them.</p>
